@@ -6973,6 +6973,7 @@ Begin
    (Pos('#EXT-X-MEDIA-SEQUENCE:',Line)<>1) And
    (Pos('#EXT-X-TARGETDURATION:',Line)<>1) And
    (Pos('#EXT-X-PLAYLIST-TYPE:',Line)<>1) And
+   (Pos('#EXT-X-PROGRAM-DATE-TIME:',Line)<>1) And
    (Line<>'#EXT-X-INDEPENDENT-SEGMENTS') And (Line<>'#EXT-X-KEY:METHOD=NONE')
    Then    Fail(
    'Directive HLS non prise en charge (chiffrement/master/discontinuite/plage)'+
@@ -130192,6 +130193,9 @@ Begin
   Inc(I);
  End;
  If (FMXOutPath='') Or (FMXInN=0) Then Exit;
+ { entrees HLS / reseau : laisser le code historique (AssembleHLS) }
+ For I:=0 To FMXInN-1 Do
+  If IsHTTP(FMXInputs[I]) Or (FMXExt(FMXInputs[I])='m3u8') Then Exit;
  Ext:=FMXExt(FMXOutPath);
  If FMXFmtOpt<>'' Then FMXFmt:=FMXFmtOpt Else FMXFmt:=FMXGuessMuxer(Ext);
  If Not FMXIsMine(FMXFmt) Then Exit;
